@@ -5,7 +5,7 @@ import { buildPdf } from "./pdf";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { db } from "./firebase";
 
-const DEFAULT_LOGO = "/logo.png";
+const DEFAULT_LOGO = import.meta.env.BASE_URL + "logo.png";
 const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage is optional */ } };
 const noPhotos = () => PHOTO_GROUPS.map(() => []);
